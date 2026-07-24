@@ -31,20 +31,20 @@ class ViewController: UIViewController {
     }
     
     private func setupUI() {
+        view.backgroundColor = .systemBackground
         view.addSubview(tableView)
         tableView.register(BookCell.self, forCellReuseIdentifier: BookCell.indefecation)
         
         title = library.name // Тайтл по середине (вообще есть nitle с лева с право и в середине )
         navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Фильтр", style: .plain, target: self, action: #selector(didTapAction))
-        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Сбросить", style: .plain, target: self, action: #selector(resetFilters))
     }
     
-    @objc func resetFilters() {
+    @objc private func resetFilters() {
         library.resetFilter()
         tableView.reloadData()
     }
     
-    @objc func didTapAction() {
+    @objc private func didTapAction() {
         let vc = LibraryFilterViewController(library: library)
         
         vc.onChanged = { [weak self] in

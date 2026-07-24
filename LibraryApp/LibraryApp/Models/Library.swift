@@ -26,7 +26,7 @@ final class Library {
     
     var books: [Book]
     
-    let allBooks: [Book] // НЕ изменяемый источник данных
+   private let allBooks: [Book] // НЕ изменяемый источник данных
     
     init(name: String, books: [Book]) {
         self.name = name
