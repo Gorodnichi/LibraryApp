@@ -39,11 +39,6 @@ class ViewController: UIViewController {
         navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Фильтр", style: .plain, target: self, action: #selector(didTapAction))
     }
     
-    @objc private func resetFilters() {
-        library.resetFilter()
-        tableView.reloadData()
-    }
-    
     @objc private func didTapAction() {
         let vc = LibraryFilterViewController(library: library)
         
@@ -83,3 +78,4 @@ extension ViewController: UITableViewDataSource {
         
     }
 }
+

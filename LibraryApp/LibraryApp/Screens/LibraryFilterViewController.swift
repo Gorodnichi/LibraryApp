@@ -52,7 +52,7 @@ class LibraryFilterViewController: UIViewController {
 extension LibraryFilterViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        filters.count + 1
+        filters.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -60,28 +60,17 @@ extension LibraryFilterViewController: UITableViewDataSource, UITableViewDelegat
         let cell = tableView.dequeueReusableCell(withIdentifier: "id", for: indexPath)
 
         var content = cell.defaultContentConfiguration() // Ячейка по дефолту
-
-        if indexPath.row < filters.count {
-            content.text = filters[indexPath.row].title
-        } else {
-            content.text = "Сброс"
-            content.textProperties.color = .systemRed
-        }
-
+        content.text = filters[indexPath.row].title
+    
         cell.contentConfiguration = content
 
         return cell
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-
-        if indexPath.row < filters.count {
-            let filter = filters[indexPath.row]
-            library.filter(by: filter)
-        } else {
-            library.resetFilter()
-        }
-
+        let filter = filters[indexPath.row]
+        library.filter(by: filter)
+        
         onChanged?()
         dismiss(animated: true)
     }
